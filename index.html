@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PH Tube</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav
+        class="w-11/12 mx-auto py-5 flex justify-between items-center backdrop-blur-lg bg-white/10 border border-white/20 rounded-2xl shadow-lg"
+      >
+        <div class="logo">
+          <img
+            class="w-[90px] h-[90px] rounded-full"
+            src="./images/logo.png"
+            alt="logo"
+          />
+        </div>
+
+        <div class="sort">
+          <button
+            class="btn px-4 py-2 rounded-xl backdrop-blur-sm bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300"
+          >
+            Sort By View
+          </button>
+        </div>
+
+        <div class="blog">
+          <button
+            class="btn px-4 py-2 rounded-xl backdrop-blur-sm bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300"
+          >
+            Blogs
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <nav id="category_container" class="flex py-5 justify-center gap-5">
+      <button class="btn btn-sm hover:bg-[#FFFFFF66]">All</button>
+      <!-- <button class="btn btn-sm">Small</button> -->
+      <!-- <button class="btn btn-sm">Small</button> -->
+      <!-- <button class="btn btn-sm">Small</button> -->
+    </nav>
+
+    <section id="video_container" class="w-11/12 mx-auto grid grid-cols-4 gap-5">
+
+    </section>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
