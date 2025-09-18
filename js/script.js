@@ -1,4 +1,13 @@
 // console.log("Index is connected");
+function removeActive() {
+  const buttonActive = document.getElementsByClassName("active");
+
+  for (const btn of buttonActive) {
+    // console.log(buttonActive);
+    btn.classList.remove("active");
+  }
+}
+
 function loadCategoris() {
   // 1 - fetch the data
   fetch("https://openapi.programming-hero.com/api/phero-tube/categories")
@@ -9,11 +18,58 @@ function loadCategoris() {
     .then((data) => displayCategoris(data.categories));
 }
 
-function loadVideos() {
-  fetch("https://openapi.programming-hero.com/api/phero-tube/videos")
+const videoDetails = (videoId) => {
+  console.log(videoId);
+  const url = `https://openapi.programming-hero.com/api/phero-tube/video/${videoId}`;
+  fetch(url)
+    .then((response) => response.json())
+    .then((data) => displayVideoDetails(data.video));
+};
+
+function loadVideos(searchText = "") {
+  fetch(
+    `https://openapi.programming-hero.com/api/phero-tube/videos?title=${searchText}`
+  )
     .then((res) => res.json())
-    .then((data) => displayAllVideos(data.videos));
+    .then((data) => {
+      document.getElementById("btn_all").classList.add("active");
+      displayAllVideos(data.videos);
+    });
 }
+
+const loadCategoryVideos = (id) => {
+  const url = `https://openapi.programming-hero.com/api/phero-tube/category/${id}`;
+  console.log(url);
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => {
+      removeActive();
+      const clickButton = document.getElementById(`btn-${id}`);
+      // console.log(clickButton);
+      clickButton.classList.add("active");
+
+      displayAllVideos(data.category);
+    });
+};
+
+const displayVideoDetails = (video) => {
+  console.log(video);
+  document.getElementById("video_details").showModal();
+  const detailsContainer = document.getElementById("details_container");
+  detailsContainer.innerHTML = `
+    <div class="card bg-base-100 image-full shadow-xl">
+      <figure>
+        <img
+          src="${video.thumbnail}"
+          alt="Shoes" />
+      </figure>
+      <div class="card-body">
+        <h2 class="card-title">${video.title}</h2>
+        <p>${video.authors[0].profile_name}</p>
+      </div>
+    </div>
+  `;
+};
 
 function displayCategoris(categories) {
   // console.log(categories);
@@ -27,7 +83,7 @@ function displayCategoris(categories) {
 
     const categoryDiv = document.createElement("div");
     categoryDiv.innerHTML = `
-            <button class="btn btn-sm hover:bg-[#FFFFFF66] hover:text-[#2D3748]">${category.category}</button>
+            <button id="btn-${category.category_id}" onclick="loadCategoryVideos(${category.category_id})" class="btn btn-sm hover:bg-[#FFFFFF66] hover:text-[#2D3748]">${category.category}</button>
         `;
 
     // append the element
@@ -37,6 +93,17 @@ function displayCategoris(categories) {
 
 const displayAllVideos = (videos) => {
   const videoContainer = document.getElementById("video_container");
+  videoContainer.innerHTML = "";
+
+  if (videos.length === 0) {
+    videoContainer.innerHTML = `
+      <div class="col-span-full flex flex-col justify-center items-center text-center py-20">
+        <img src="./images/Icon.png" alt="Icon">
+        <h2 class="text-2xl font-bold py-5 w-[300px] text-[#171717]">Opps!! Sorry, There is no content here</h2>
+      </div>  
+    `;
+    return;
+  }
 
   videos.forEach((video) => {
     console.log(video);
@@ -46,7 +113,9 @@ const displayAllVideos = (videos) => {
     videoCard.innerHTML = `
             <div class="card bg-base-100">
               <figure class="relative">
-                <img class="w-full h-[150px] object-cover" src="${video.thumbnail}" />
+                <img class="w-full h-[150px] object-cover" src="${
+                  video.thumbnail
+                }" />
                 <span
                   class="absolute bottom-2 right-2 text-white bg-black px-2 text-sm rounded"
                   >3hrs 56 min ago</span
@@ -64,13 +133,24 @@ const displayAllVideos = (videos) => {
               </div>
               <div class="intro">
                 <h2 class="text-sm font-semibold">${video.title}</h2>
-                <p class="text-sm text-[#171717B2] flex gap-2 py-2">${video.authors[0].profile_name}
+                <p class="text-sm text-[#171717B2] flex gap-2 py-2">${
+                  video.authors[0].profile_name
+                }
 
-                  <img class="w-5 h-5" src="https://img.icons8.com/?size=96&id=98A4yZTt9abw&format=png" alt="verified">
+                  ${
+                    video.authors[0].verified === true
+                      ? `<img class="w-5 h-5" src="https://img.icons8.com/?size=96&id=98A4yZTt9abw&format=png" alt="verified">`
+                      : ``
+                  }
                 </p>
-                <p class="text-sm text-[#171717B2]">${video.others.views} views</p>
+                <p class="text-sm text-[#171717B2]">${
+                  video.others.views
+                } views</p>
               </div>
             </div>
+            <button onclick="videoDetails('${
+              video.video_id
+            }')" class="btn btn-block">Show Details</button>
         </div>
     `;
 
@@ -78,5 +158,11 @@ const displayAllVideos = (videos) => {
   });
 };
 
+document.getElementById("search_input").addEventListener("keyup", (e) => {
+  const input = e.target.value;
+  // console.log(input);
+  loadVideos(input);
+});
+
 loadCategoris();
-loadVideos();
+// loadVideos();

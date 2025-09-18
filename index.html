@@ -12,6 +12,13 @@
     />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="./styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Outfit:wght@100..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <header>
@@ -26,26 +33,42 @@
           />
         </div>
 
-        <div class="sort">
-          <button
-            class="btn px-4 py-2 rounded-xl backdrop-blur-sm bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300"
-          >
-            Sort By View
-          </button>
+        <div class="search" >
+          <label class="input input-bordered flex items-center gap-2">
+            <input id="search_input" type="text" class="grow" placeholder="Search" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="h-4 w-4 opacity-70"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </label>
         </div>
 
         <div class="blog">
-          <button
+          <button id="sort_view"
             class="btn px-4 py-2 rounded-xl backdrop-blur-sm bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300"
           >
-            Blogs
+            Sort By View
           </button>
         </div>
       </nav>
     </header>
 
     <nav id="category_container" class="flex py-5 justify-center gap-5">
-      <button class="btn btn-sm hover:bg-[#FFFFFF66]">All</button>
+      <button
+        id="btn_all"
+        onclick="loadVideos()"
+        class="btn btn-sm hover:bg-[#FFFFFF66]"
+      >
+        All
+      </button>
       <!-- <button class="btn btn-sm">Small</button> -->
       <!-- <button class="btn btn-sm">Small</button> -->
       <!-- <button class="btn btn-sm">Small</button> -->
@@ -82,7 +105,29 @@
         </div>
       </div> -->
 
+      <div
+        class="col-span-full flex flex-col justify-center items-center text-center py-20"
+      >
+        <img src="./images/Icon.png" alt="Icon" />
+        <h2 class="text-2xl font-bold py-5 w-[300px] text-[#171717]">
+          Oops!! Sorry, There is no content here
+        </h2>
+      </div>
     </section>
+
+    <!-- Open the modal using ID.showModal() method -->
+    <!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+    <dialog id="video_details" class="modal">
+      <div class="modal-box">
+        <div id="details_container"></div>
+        <div class="modal-action">
+          <form method="dialog">
+            <!-- if there is a button in form, it will close the modal -->
+            <button class="btn">Close</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
 
     <script src="./js/script.js"></script>
   </body>
